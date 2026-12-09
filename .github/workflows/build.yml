@@ -1,0 +1,17 @@
+name: Build and test
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Show the runner
+        run: node --version
+      - name: Print the workspace
+        run: |
+          echo "Workspace: $GITHUB_WORKSPACE"
+          ls -la
+      - name: Run the tests
+        run: node test.js
