@@ -37,7 +37,7 @@ jobs:
         id: stamp
         run: echo "version=1.0.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
       - name: Upload the package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: app-package
           path: dist
@@ -47,7 +47,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download the package
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           name: app-package
           path: dist
