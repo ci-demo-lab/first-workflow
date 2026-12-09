@@ -1,0 +1,13 @@
+name: Nightly build
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  build:
+    uses: ./.github/workflows/reusable-build.yml
+    with:
+      version-prefix: "2.0."
+      artifact-name: nightly-package
