@@ -1,0 +1,25 @@
+name: Same tests on two systems
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/matrix-os.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run the tests
+        run: node test.js
+      - name: Read the system file
+        run: cat /etc/os-release
