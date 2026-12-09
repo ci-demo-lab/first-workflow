@@ -1,0 +1,10 @@
+name: Bad call
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    uses: ./.github/workflows/reusable-build.yml
+    with:
+      artifact-name: oops
