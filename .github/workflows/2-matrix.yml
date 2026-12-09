@@ -1,0 +1,28 @@
+name: Test on three Node versions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/matrix.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: test (node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Before setup-node
+        run: node --version
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: After setup-node
+        run: node --version
+      - name: Run the tests
+        run: node test.js
