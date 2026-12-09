@@ -7,52 +7,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - name: Run the tests
-        run: node test.js
-
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - name: Check the syntax
-        run: node --check app.js
-
-  package:
-    needs: [test, lint]
-    runs-on: ubuntu-latest
-    outputs:
-      version: ${{ steps.stamp.outputs.version }}
-    steps:
-      - uses: actions/checkout@v6
-      - name: Package the app
-        run: |
-          mkdir -p dist
-          cp app.js dist/
-          echo "packaged on $RUNNER_OS" > dist/build.txt
-      - name: Stamp the version
-        id: stamp
-        run: echo "version=1.0.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
-      - name: Upload the package
-        uses: actions/upload-artifact@v7
-        with:
-          name: app-package
-          path: dist
-
-  report:
-    needs: package
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download the package
-        uses: actions/download-artifact@v8
-        with:
-          name: app-package
-          path: dist
-      - name: Show what arrived
-        run: |
-          echo "version ${{ needs.package.outputs.version }}"
-          ls -l dist
-          cat dist/build.txt
+  build:
+    uses: ./.github/workflows/reusable-build.yml
+    with:
+      version-prefix: "1.0."
+      artifact-name: app-package
