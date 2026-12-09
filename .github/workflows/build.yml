@@ -1,17 +1,33 @@
 name: Build and test
+
 on:
   push:
   workflow_dispatch:
+
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Show the runner
-        run: node --version
-      - name: Print the workspace
-        run: |
-          echo "Workspace: $GITHUB_WORKSPACE"
-          ls -la
       - name: Run the tests
         run: node test.js
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check the syntax
+        run: node --check app.js
+
+  package:
+    needs: [test, lint]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Package the app
+        run: |
+          mkdir -p dist
+          cp app.js dist/
+          echo "packaged on $RUNNER_OS" > dist/build.txt
+      - name: Show the package
+        run: ls -l dist
