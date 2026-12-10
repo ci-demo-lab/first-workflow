@@ -1,0 +1,24 @@
+name: Services demo
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/services.yml"
+  workflow_dispatch:
+
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask the database for its version
+        run: |
+          psql --version
+          PGPASSWORD=postgres psql -h localhost -U postgres -c "select version();"
