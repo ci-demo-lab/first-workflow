@@ -16,9 +16,25 @@ jobs:
           POSTGRES_PASSWORD: postgres
         ports:
           - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - uses: actions/checkout@v4
       - name: Ask the database for its version
         run: |
           psql --version
           PGPASSWORD=postgres psql -h localhost -U postgres -c "select version();"
+      - name: The service is a container on this machine
+        run: docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Ports}}'
+
+  in-container:
+    runs-on: ubuntu-latest
+    container: node:20-bookworm-slim
+    steps:
+      - name: What is this machine
+        run: |
+          node --version
+          cat /etc/os-release | head -2
